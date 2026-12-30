@@ -5,7 +5,7 @@ Run locally:
     pip install streamlit scikit-learn matplotlib
     streamlit run dashboard.py
 
-Pages (sidebar navigation):
+Pages (sidebar button navigation):
     Home | Predict | Model Performance | Data Insights | About
 """
 
@@ -27,6 +27,36 @@ from sklearn.svm import SVC
 
 st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout="wide")
 
+# ---------- Custom UI styling (React-like look) ----------
+st.markdown(
+    """
+    <style>
+    .stApp { background: linear-gradient(135deg, #0f0c29, #1a1a2e 55%, #16213e); }
+    section[data-testid="stSidebar"] { background: rgba(255,255,255,0.04); }
+    .hero {
+        background: linear-gradient(90deg, #7b2ff7, #f107a3);
+        padding: 28px; border-radius: 18px; color: white; margin-bottom: 18px;
+        box-shadow: 0 10px 30px rgba(241,7,163,0.35);
+    }
+    .hero h1 { margin: 0; font-size: 34px; }
+    .hero p { margin: 8px 0 0; opacity: 0.92; }
+    .card {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px; padding: 18px; text-align: center; color: white;
+    }
+    .card .label { font-size: 13px; opacity: 0.75; }
+    .card .value { font-size: 30px; font-weight: 800; }
+    .stButton > button {
+        border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.06); color: white; width: 100%;
+        padding: 10px; font-weight: 600; transition: all .2s;
+    }
+    .stButton > button:hover { background: linear-gradient(90deg,#7b2ff7,#f107a3); border-color: transparent; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 @st.cache_resource
 def train_model():
@@ -35,7 +65,6 @@ def train_model():
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=42, stratify=y
     )
-    # Better approach: tune SVM hyperparameters with GridSearchCV + cross-validation
     pipeline = Pipeline([
         ("scaler", StandardScaler()),
         ("svm", SVC(kernel="rbf", probability=True)),
@@ -64,59 +93,98 @@ def train_model():
 R = train_model()
 data, model = R["data"], R["model"]
 
-st.sidebar.title("🩺 Tumour Detection")
-page = st.sidebar.radio(
-    "Navigation",
-    ["Home", "Predict", "Model Performance", "Data Insights", "About"],
-)
+# ---------- Sidebar button navigation ----------
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
+
+st.sidebar.markdown("## 🩺 Tumour Detection")
+for name, icon in [("Home", "🏠"), ("Predict", "🔍"), ("Model Performance", "📊"),
+                   ("Data Insights", "📈"), ("About", "ℹ️")]:
+    if st.sidebar.button(f"{icon}  {name}", key=f"nav_{name}"):
+        st.session_state.page = name
+page = st.session_state.page
+st.sidebar.markdown("---")
 st.sidebar.metric("Model Accuracy", f"{R['accuracy'] * 100:.2f}%")
 st.sidebar.caption("SVM • Breast Cancer dataset • 569 samples")
 
+# ---------- Pages ----------
 if page == "Home":
-    st.title("Tumour Type Detection using SVM")
-    st.write(
-        "Doctors have measurements of tumour cells such as radius, texture and "
-        "area. Our model predicts whether a tumour is **malignant** or "
-        "**benign** for a new patient."
+    st.markdown(
+        '<div class="hero"><h1>Tumour Type Detection using SVM</h1>'
+        "<p>Doctors have tumour cell measurements such as radius, texture and area. "
+        "Our model predicts whether a tumour is <b>malignant</b> or <b>benign</b> "
+        "for a new patient.</p></div>",
+        unsafe_allow_html=True,
     )
     c1, c2, c3 = st.columns(3)
-    c1.metric("Accuracy", f"{R['accuracy'] * 100:.2f}%")
-    c2.metric("ROC-AUC", f"{R['roc_auc']:.3f}")
-    c3.metric("Cross-val accuracy", f"{R['cv_mean'] * 100:.2f}% ± {R['cv_std'] * 100:.2f}%")
-    st.info("Use the sidebar navigation: Predict → enter measurements, "
-            "Model Performance → graphs and metrics, Data Insights → dataset charts.")
+    for col, label, value in [
+        (c1, "Accuracy", f"{R['accuracy'] * 100:.2f}%"),
+        (c2, "ROC-AUC", f"{R['roc_auc']:.3f}"),
+        (c3, "Cross-val accuracy", f"{R['cv_mean'] * 100:.2f}%"),
+    ]:
+        col.markdown(f'<div class="card"><div class="label">{label}</div>'
+                     f'<div class="value">{value}</div></div>', unsafe_allow_html=True)
+    st.write("")
+    b1, b2, b3 = st.columns(3)
+    if b1.button("🔍  Predict a Patient"):
+        st.session_state.page = "Predict"; st.rerun()
+    if b2.button("📊  View Performance"):
+        st.session_state.page = "Model Performance"; st.rerun()
+    if b3.button("📈  Explore Data"):
+        st.session_state.page = "Data Insights"; st.rerun()
 
 elif page == "Predict":
-    st.title("Predict Tumour Type")
-    st.write("Adjust the tumour cell measurements and click Predict.")
+    st.markdown('<div class="hero"><h1>🔍 Predict Tumour Type</h1>'
+                "<p>Adjust the measurements, or load a sample patient, then click Predict.</p></div>",
+                unsafe_allow_html=True)
     defaults = R["X"].mean(axis=0)
     labels = ["Mean Radius", "Mean Texture", "Mean Perimeter", "Mean Area",
               "Mean Smoothness", "Mean Compactness", "Mean Concavity",
               "Mean Concave Points", "Mean Symmetry", "Mean Fractal Dimension"]
     ranges = [(5, 30), (5, 40), (40, 200), (100, 2500), (0.05, 0.17),
               (0.01, 0.35), (0.0, 0.45), (0.0, 0.20), (0.10, 0.31), (0.04, 0.10)]
+
+    # Sample patient preset buttons
+    s1, s2, s3 = st.columns(3)
+    malignant_sample = R["X"][R["y"] == 0][0][:10]
+    benign_sample = R["X"][R["y"] == 1][0][:10]
+    if s1.button("Load Malignant Sample"):
+        for i, v in enumerate(malignant_sample):
+            st.session_state[f"slider_{i}"] = float(np.clip(v, ranges[i][0], ranges[i][1]))
+    if s2.button("Load Benign Sample"):
+        for i, v in enumerate(benign_sample):
+            st.session_state[f"slider_{i}"] = float(np.clip(v, ranges[i][0], ranges[i][1]))
+    if s3.button("Reset to Average"):
+        for i in range(10):
+            st.session_state[f"slider_{i}"] = float(defaults[i])
+
     values = []
     cols = st.columns(2)
     for i, (label, (lo, hi)) in enumerate(zip(labels, ranges)):
         with cols[i % 2]:
-            values.append(st.slider(label, float(lo), float(hi), float(defaults[i])))
-    if st.button("Predict", type="primary"):
-        patient = defaults.copy()
-        patient[0:10] = values
-        patient = patient.reshape(1, -1)
-        pred = model.predict(patient)[0]
-        proba = model.predict_proba(patient)[0]
-        label = data.target_names[pred]
-        if label == "malignant":
-            st.error(f"Prediction: MALIGNANT ({proba[0] * 100:.1f}% probability)")
-        else:
-            st.success(f"Prediction: BENIGN ({proba[1] * 100:.1f}% probability)")
-        st.progress(float(proba[0]), text=f"Malignant risk: {proba[0] * 100:.1f}%")
+            values.append(st.slider(label, float(lo), float(hi),
+                                    float(st.session_state.get(f"slider_{i}", defaults[i])),
+                                    key=f"slider_{i}"))
+    # Live dynamic prediction: updates automatically when sliders change
+    patient = defaults.copy()
+    patient[0:10] = values
+    patient = patient.reshape(1, -1)
+    pred = model.predict(patient)[0]
+    proba = model.predict_proba(patient)[0]
+    label = data.target_names[pred]
+    st.subheader("Live Result (updates as you move the sliders)")
+    if label == "malignant":
+        st.error(f"Tumour Type: MALIGNANT ({proba[0] * 100:.1f}% probability)")
+    else:
+        st.success(f"Tumour Type: BENIGN ({proba[1] * 100:.1f}% probability)")
+    st.progress(float(proba[0]), text=f"Malignant risk: {proba[0] * 100:.1f}%")
+    st.progress(float(proba[1]), text=f"Benign probability: {proba[1] * 100:.1f}%")
     st.caption("For demo/education only — not medical advice.")
 
 elif page == "Model Performance":
-    st.title("Model Performance")
-    st.write(f"Best hyperparameters (GridSearchCV): `{R['best_params']}`")
+    st.markdown('<div class="hero"><h1>📊 Model Performance</h1>'
+                f"<p>Best hyperparameters (GridSearchCV): {R['best_params']}</p></div>",
+                unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     with c1:
         st.subheader("Confusion Matrix")
@@ -133,7 +201,7 @@ elif page == "Model Performance":
         st.subheader("ROC Curve")
         fpr, tpr, _ = roc_curve(R["y_test"], R["y_proba"])
         fig, ax = plt.subplots()
-        ax.plot(fpr, tpr, color="purple", label=f"AUC = {R['roc_auc']:.3f}")
+        ax.plot(fpr, tpr, color="#f107a3", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
         ax.plot([0, 1], [0, 1], "--", color="gray")
         ax.set_xlabel("False Positive Rate")
         ax.set_ylabel("True Positive Rate")
@@ -143,13 +211,14 @@ elif page == "Model Performance":
     st.text(classification_report(R["y_test"], R["y_pred"], target_names=data.target_names))
 
 elif page == "Data Insights":
-    st.title("Data Insights")
-    st.write("How tumour measurements differ between malignant and benign cases.")
+    st.markdown('<div class="hero"><h1>📈 Data Insights</h1>'
+                "<p>How tumour measurements differ between malignant and benign cases.</p></div>",
+                unsafe_allow_html=True)
     feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
     idx = list(data.feature_names).index(feature)
     fig, ax = plt.subplots()
-    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.7, label="Malignant", color="crimson")
-    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.7, label="Benign", color="seagreen")
+    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#e91e63")
+    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#00bfa5")
     ax.set_xlabel(feature)
     ax.set_ylabel("Number of patients")
     ax.legend()
@@ -159,7 +228,7 @@ elif page == "Data Insights":
     st.write(f"Dataset: **569 patients** — {malignant} malignant, {benign} benign, 30 features.")
 
 else:  # About
-    st.title("About This Project")
+    st.markdown('<div class="hero"><h1>ℹ️ About This Project</h1></div>', unsafe_allow_html=True)
     st.markdown(
         """
         **Problem:** Predict tumour type (malignant / benign) for a new patient
@@ -174,7 +243,7 @@ else:  # About
         - Hyperparameter tuning with `GridSearchCV` (C and gamma)
         - 5-fold cross-validation, not just one train/test split
         - ROC-AUC + confusion matrix, not accuracy alone
-        - Interactive dashboard with navigation for doctors/users
+        - Interactive dashboard with button navigation for doctors/users
 
         **Disclaimer:** Educational project only. Not for medical diagnosis.
         """
