@@ -31,27 +31,27 @@ st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout=
 st.markdown(
     """
     <style>
-    .stApp { background: linear-gradient(135deg, #ffffff, #e3f2fd 60%, #bbdefb); color: #0d2b45; }
-    section[data-testid="stSidebar"] { background: #e3f2fd; }
+    .stApp { background: linear-gradient(135deg, #0f0c29, #1a1a2e 55%, #16213e); }
+    section[data-testid="stSidebar"] { background: rgba(255,255,255,0.04); }
     .hero {
-        background: linear-gradient(90deg, #0d47a1, #1976d2, #42a5f5);
+        background: linear-gradient(90deg, #0d47a1, #1976d2);
         padding: 28px; border-radius: 18px; color: white; margin-bottom: 18px;
-        box-shadow: 0 10px 30px rgba(13,71,161,0.35);
+        box-shadow: 0 10px 30px rgba(25,118,210,0.35);
     }
     .hero h1 { margin: 0; font-size: 34px; }
     .hero p { margin: 8px 0 0; opacity: 0.92; }
     .card {
-        background: rgba(255,255,255,0.92); border: 1px solid rgba(25,118,210,0.35);
-        border-radius: 16px; padding: 18px; text-align: center; color: #0d2b45;
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px; padding: 18px; text-align: center; color: white;
     }
     .card .label { font-size: 13px; opacity: 0.75; }
-    .card .value { font-size: 30px; font-weight: 800; color: #1565c0; }
+    .card .value { font-size: 30px; font-weight: 800; }
     .stButton > button {
-        border-radius: 12px; border: 1px solid rgba(25,118,210,0.5);
-        background: #ffffff; color: #0d2b45; width: 100%;
+        border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.06); color: white; width: 100%;
         padding: 10px; font-weight: 600; transition: all .2s;
     }
-    .stButton > button:hover { background: linear-gradient(90deg,#0d47a1,#1976d2); color: white; border-color: transparent; }
+    .stButton > button:hover { background: linear-gradient(90deg,#0d47a1,#1976d2); border-color: transparent; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -201,7 +201,7 @@ elif page == "Model Performance":
         st.subheader("ROC Curve")
         fpr, tpr, _ = roc_curve(R["y_test"], R["y_proba"])
         fig, ax = plt.subplots()
-        ax.plot(fpr, tpr, color="#1565c0", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
+        ax.plot(fpr, tpr, color="#42a5f5", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
         ax.plot([0, 1], [0, 1], "--", color="gray")
         ax.set_xlabel("False Positive Rate")
         ax.set_ylabel("True Positive Rate")
@@ -217,8 +217,8 @@ elif page == "Data Insights":
     feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
     idx = list(data.feature_names).index(feature)
     fig, ax = plt.subplots()
-    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#c62828")
-    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#2e7d32")
+    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#ef5350")
+    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#00bfa5")
     ax.set_xlabel(feature)
     ax.set_ylabel("Number of patients")
     ax.legend()
