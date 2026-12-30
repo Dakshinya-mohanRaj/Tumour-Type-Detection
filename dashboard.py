@@ -63,6 +63,8 @@ st.markdown(
     div[data-testid="stAlert"]{max-width:760px;margin:16px auto;text-align:center} div[data-testid="stAlert"] *{color:#ffffff!important;font-weight:700}
     div[data-testid="stProgress"]{max-width:760px;margin:8px auto}
     h2,h3{text-align:center}
+    div[data-testid="stSlider"] [data-baseweb="slider"] > div > div { background:#9e9e9e !important; }
+    div[data-testid="stSlider"] [role="slider"] { background:#c2185b !important; border-color:#c2185b !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -152,7 +154,7 @@ elif page == "Predict":
 
     # Sample patient preset buttons
     st.write("")
-    _, s1, s2, s3, _ = st.columns([1,2,2,2,1], gap="medium")
+    _, s1, s2, s3 = st.columns([1.5,2,2,2], gap="medium")
     malignant_sample = R["X"][R["y"] == 0][0][:10]
     benign_sample = R["X"][R["y"] == 1][0][:10]
     if s1.button("Load Malignant Sample"):
