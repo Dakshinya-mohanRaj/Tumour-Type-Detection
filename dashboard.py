@@ -31,13 +31,13 @@ st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout=
 st.markdown(
     """
     <style>
-    .stApp { background:#f7f2f8; color:#12263a; }
+    .stApp { background:linear-gradient(180deg,#fdf7fb,#f3e8f5 55%,#ede3f2); color:#12263a; }
     header[data-testid="stHeader"], div[data-testid="stToolbar"], footer,
     div[data-testid="stDecoration"], div[data-testid="stStatusWidget"],
     section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display:none !important; }
     .block-container { padding:0 !important; max-width:100% !important; }
     h1,h2,h3,p,label,span { color:#12263a; }
-    .hero { background:#451a4d; padding:28px 64px 26px; color:white; }
+    .hero { background:linear-gradient(120deg,#2d0a35,#451a4d 45%,#7b1e5e 80%,#c2185b); padding:28px 64px 26px; color:white; }
     @keyframes revealText { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
     @keyframes revealPredict { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
     @keyframes revealPerf { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
