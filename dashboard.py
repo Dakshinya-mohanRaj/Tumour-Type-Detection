@@ -199,7 +199,7 @@ elif page == "Model Performance":
     with c1:
         st.subheader("Confusion Matrix")
         cm = confusion_matrix(R["y_test"], R["y_pred"])
-        fig, ax = plt.subplots(figsize=(4.2,3.2))
+        fig, ax = plt.subplots(figsize=(3.1,2.3))
         ax.imshow(cm, cmap="Blues")
         for i in range(2):
             for j in range(2):
@@ -210,7 +210,7 @@ elif page == "Model Performance":
     with c2:
         st.subheader("ROC Curve")
         fpr, tpr, _ = roc_curve(R["y_test"], R["y_proba"])
-        fig, ax = plt.subplots(figsize=(4.2,3.2))
+        fig, ax = plt.subplots(figsize=(3.1,2.3))
         ax.plot(fpr, tpr, color="#42a5f5", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
         ax.plot([0, 1], [0, 1], "--", color="gray")
         ax.set_xlabel("False Positive Rate")
@@ -226,7 +226,7 @@ elif page == "Data Insights":
                 unsafe_allow_html=True)
     feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
     idx = list(data.feature_names).index(feature)
-    fig, ax = plt.subplots(figsize=(4.2,3.2))
+    fig, ax = plt.subplots(figsize=(3.1,2.3))
     ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#ef5350")
     ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#00bfa5")
     ax.set_xlabel(feature)
