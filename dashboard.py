@@ -27,53 +27,36 @@ from sklearn.svm import SVC
 
 st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout="wide")
 
-# ---------- Theme toggle + custom UI styling ----------
-if "theme" not in st.session_state:
-    st.session_state.theme = "Light"
-st.session_state.theme = st.sidebar.radio("Theme", ["Light", "Dark Blue"],
-    index=0 if st.session_state.theme == "Light" else 1)
-light = st.session_state.theme == "Light"
-bg = "linear-gradient(135deg,#ffffff,#e3f2fd 60%,#bbdefb)" if light else "linear-gradient(135deg,#0a192f,#102a43 60%,#0d47a1)"
-text = "#0d2b45" if light else "#ffffff"
-card_bg = "rgba(255,255,255,0.92)" if light else "rgba(255,255,255,0.07)"
-st.markdown(f"""
+# ---------- Custom UI styling (React-like look) ----------
+st.markdown(
+    """
     <style>
-    .stApp {{ background: {bg}; color: {text}; }}
-    section[data-testid="stSidebar"] {{ background: {'#e3f2fd' if light else '#0a2342'}; }}
-    .hero {{
-        background: linear-gradient(90deg,#0d47a1,#1976d2,#42a5f5);
+    .stApp { background: linear-gradient(135deg, #0f0c29, #1a1a2e 55%, #16213e); }
+    section[data-testid="stSidebar"] { background: rgba(255,255,255,0.04); }
+    .hero {
+        background: linear-gradient(90deg, #7b2ff7, #f107a3);
         padding: 28px; border-radius: 18px; color: white; margin-bottom: 18px;
-        box-shadow: 0 10px 30px rgba(13,71,161,0.35);
-    }}
-    .hero h1 {{ margin: 0; font-size: 34px; }}
-    .hero p {{ margin: 8px 0 0; opacity: 0.94; }}
-    .card {{
-        background: {card_bg}; border: 1px solid rgba(25,118,210,0.35);
-        border-radius: 16px; padding: 18px; text-align: center; color: {text};
-        box-shadow: 0 4px 16px rgba(13,71,161,0.12);
-    }}
-    .card .label {{ font-size: 13px; opacity: 0.75; }}
-    .card .value {{ font-size: 30px; font-weight: 800; color: #1565c0; }}
-    div[data-testid="stButton"], div[data-testid="stButton"] > button {{
-        width: 100% !important; min-width: 100% !important; max-width: 100% !important;
-    }}
-    section[data-testid="stSidebar"] div[data-testid="stButton"] > button {{
-        width: 100% !important; justify-content: flex-start !important; text-align: left !important;
-    }}
-    .stButton > button {{
-        border-radius: 12px; border: 1px solid rgba(25,118,210,0.5);
-        background: {'#ffffff' if light else 'rgba(255,255,255,0.07)'};
-        color: {text}; width: 100%; height: 52px; min-height: 52px;
-        padding: 10px; font-weight: 600; font-size: 15px; transition: all .2s;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }}
-    .stButton > button:hover {{ background: linear-gradient(90deg,#0d47a1,#1976d2); color: white; }}
-    .meter {{ background: rgba(25,118,210,0.18); border-radius: 999px; height: 26px; overflow: hidden; }}
-    .meter-fill {{ height: 100%; border-radius: 999px;
-        background: linear-gradient(90deg,#42a5f5,#0d47a1); color: white;
-        text-align: center; font-weight: 800; line-height: 26px; }}
+        box-shadow: 0 10px 30px rgba(241,7,163,0.35);
+    }
+    .hero h1 { margin: 0; font-size: 34px; }
+    .hero p { margin: 8px 0 0; opacity: 0.92; }
+    .card {
+        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px; padding: 18px; text-align: center; color: white;
+    }
+    .card .label { font-size: 13px; opacity: 0.75; }
+    .card .value { font-size: 30px; font-weight: 800; }
+    .stButton > button {
+        border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.06); color: white; width: 100%;
+        padding: 10px; font-weight: 600; transition: all .2s;
+    }
+    .stButton > button:hover { background: linear-gradient(90deg,#7b2ff7,#f107a3); border-color: transparent; }
     </style>
-    """, unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True,
+)
+
 
 @st.cache_resource
 def train_model():
@@ -128,7 +111,7 @@ st.sidebar.caption("SVM • Breast Cancer dataset • 569 samples")
 if page == "Home":
     st.markdown(
         '<div class="hero"><h1>Tumour Type Detection using SVM</h1>'
-        "<p>🏥 🩺 🎗️ 🔬 &nbsp; Doctors have tumour cell measurements such as radius, texture and area. "
+        "<p>Doctors have tumour cell measurements such as radius, texture and area. "
         "Our model predicts whether a tumour is <b>malignant</b> or <b>benign</b> "
         "for a new patient.</p></div>",
         unsafe_allow_html=True,
@@ -141,10 +124,6 @@ if page == "Home":
     ]:
         col.markdown(f'<div class="card"><div class="label">{label}</div>'
                      f'<div class="value">{value}</div></div>', unsafe_allow_html=True)
-    acc = R['accuracy'] * 100
-    st.markdown(f'<div class="card"><div class="label">Model Accuracy Meter</div>'
-                f'<div class="meter"><div class="meter-fill" style="width:{acc:.2f}%">{acc:.2f}%</div></div></div>',
-                unsafe_allow_html=True)
     st.write("")
     b1, b2, b3 = st.columns(3)
     if b1.button("🔍  Predict a Patient"):
@@ -211,7 +190,7 @@ elif page == "Model Performance":
         st.subheader("Confusion Matrix")
         cm = confusion_matrix(R["y_test"], R["y_pred"])
         fig, ax = plt.subplots()
-        ax.imshow(cm, cmap="Blues")
+        ax.imshow(cm, cmap="Purples")
         for i in range(2):
             for j in range(2):
                 ax.text(j, i, cm[i, j], ha="center", va="center", fontsize=16)
@@ -222,7 +201,7 @@ elif page == "Model Performance":
         st.subheader("ROC Curve")
         fpr, tpr, _ = roc_curve(R["y_test"], R["y_proba"])
         fig, ax = plt.subplots()
-        ax.plot(fpr, tpr, color="#1565c0", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
+        ax.plot(fpr, tpr, color="#f107a3", linewidth=2.5, label=f"AUC = {R['roc_auc']:.3f}")
         ax.plot([0, 1], [0, 1], "--", color="gray")
         ax.set_xlabel("False Positive Rate")
         ax.set_ylabel("True Positive Rate")
@@ -238,8 +217,8 @@ elif page == "Data Insights":
     feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
     idx = list(data.feature_names).index(feature)
     fig, ax = plt.subplots()
-    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#c62828")
-    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#2e7d32")
+    ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#e91e63")
+    ax.hist(R["X"][R["y"] == 1, idx], bins=25, alpha=0.75, label="Benign", color="#00bfa5")
     ax.set_xlabel(feature)
     ax.set_ylabel("Number of patients")
     ax.legend()
