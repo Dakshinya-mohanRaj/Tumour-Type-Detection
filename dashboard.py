@@ -54,6 +54,12 @@ st.markdown(f"""
     }}
     .card .label {{ font-size: 13px; opacity: 0.75; }}
     .card .value {{ font-size: 30px; font-weight: 800; color: #1565c0; }}
+    div[data-testid="stButton"], div[data-testid="stButton"] > button {{
+        width: 100% !important; min-width: 100% !important; max-width: 100% !important;
+    }}
+    section[data-testid="stSidebar"] div[data-testid="stButton"] > button {{
+        width: 100% !important; justify-content: flex-start !important; text-align: left !important;
+    }}
     .stButton > button {{
         border-radius: 12px; border: 1px solid rgba(25,118,210,0.5);
         background: {'#ffffff' if light else 'rgba(255,255,255,0.07)'};
