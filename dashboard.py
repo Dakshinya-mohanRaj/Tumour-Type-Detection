@@ -59,7 +59,7 @@ st.markdown(
       color:#c2185b!important;background:white!important;box-shadow:inset 0 -5px 0 #c2185b!important}
     div[data-testid="stHorizontalBlock"]{gap:0!important;background:white}
     .page-pad{padding:36px 64px}
-    div[data-testid="stSlider"]{max-width:1100px;margin:0 auto;padding:0 48px}
+    div[data-testid="stSlider"]{max-width:520px;margin:0 auto;padding:0 12px}
     div[data-testid="stAlert"]{max-width:760px;margin:16px auto;text-align:center} div[data-testid="stAlert"] *{color:#ffffff!important;font-weight:700}
     div[data-testid="stProgress"]{max-width:760px;margin:8px auto}
     h2,h3{text-align:center}
@@ -166,7 +166,8 @@ elif page == "Predict":
             st.session_state[f"slider_{i}"] = float(defaults[i])
 
     values = []
-    cols = st.columns(2)
+    _, c_left, c_right, _ = st.columns([1,3,3,1], gap="large")
+    cols = [c_left, c_right]
     for i, (label, (lo, hi)) in enumerate(zip(labels, ranges)):
         with cols[i % 2]:
             values.append(st.slider(label, float(lo), float(hi),
