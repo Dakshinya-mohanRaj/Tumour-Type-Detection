@@ -59,6 +59,10 @@ st.markdown(
       color:#c2185b!important;background:white!important;box-shadow:inset 0 -5px 0 #c2185b!important}
     div[data-testid="stHorizontalBlock"]{gap:0!important;background:white}
     .page-pad{padding:36px 64px}
+    div[data-testid="stSlider"]{max-width:1100px;margin:0 auto;padding:0 48px}
+    div[data-testid="stAlert"]{max-width:1100px;margin:12px auto}
+    div[data-testid="stProgress"]{max-width:1100px;margin:6px auto}
+    h2,h3{text-align:center}
     </style>
     """,
     unsafe_allow_html=True,
@@ -147,7 +151,7 @@ elif page == "Predict":
               (0.01, 0.35), (0.0, 0.45), (0.0, 0.20), (0.10, 0.31), (0.04, 0.10)]
 
     # Sample patient preset buttons
-    s1, s2, s3 = st.columns(3)
+    _, s1, s2, s3, _ = st.columns([1,2,2,2,1])
     malignant_sample = R["X"][R["y"] == 0][0][:10]
     benign_sample = R["X"][R["y"] == 1][0][:10]
     if s1.button("Load Malignant Sample"):
@@ -174,7 +178,7 @@ elif page == "Predict":
     pred = model.predict(patient)[0]
     proba = model.predict_proba(patient)[0]
     label = data.target_names[pred]
-    st.subheader("Live Result (updates as you move the sliders)")
+    st.markdown('<h3 style="text-align:center">Live Result</h3>', unsafe_allow_html=True)
     if label == "malignant":
         st.error(f"Tumour Type: MALIGNANT ({proba[0] * 100:.1f}% probability)")
     else:
