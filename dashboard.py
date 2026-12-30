@@ -39,6 +39,10 @@ st.markdown(
     h1,h2,h3,p,label,span { color:#12263a; }
     .hero { background:#451a4d; padding:28px 64px 26px; color:white; }
     @keyframes revealText { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes revealPredict { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes revealPerf { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes revealData { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes revealAbout { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
     .hero h1, .hero-title { animation:revealText .9s ease both; font-size:42px;font-weight:800;color:#ffffff;line-height:1.15; }
     .hero p { animation:revealText .8s ease .25s both; }
     .hero h1, .hero h1 span { margin:0; font-size:42px; line-height:1.15; color:#ffffff !important; max-width:900px; }
@@ -145,7 +149,7 @@ if page == "Home":
     )
 
 elif page == "Predict":
-    st.markdown('<div class="hero"><div class="hero-title">🔍 Predict Tumour Type</div>'
+    st.markdown('<div class="hero"><div class="hero-title" style="animation:revealPredict .9s ease both">🔍 Predict Tumour Type</div>'
                 "<p>Adjust the measurements, or load a sample patient, then click Predict.</p></div>",
                 unsafe_allow_html=True)
     defaults = R["X"].mean(axis=0)
@@ -195,7 +199,7 @@ elif page == "Predict":
     st.caption("For demo/education only — not medical advice.")
 
 elif page == "Model Performance":
-    st.markdown('<div class="hero"><div class="hero-title">📊 Model Performance</div>'
+    st.markdown('<div class="hero"><div class="hero-title" style="animation:revealPerf .9s ease both">📊 Model Performance</div>'
                 f"<p>Best hyperparameters (GridSearchCV): {R['best_params']}</p></div>",
                 unsafe_allow_html=True)
     _, c1, c2, _ = st.columns([1,3,3,1], gap="large")
@@ -224,7 +228,7 @@ elif page == "Model Performance":
     st.text(classification_report(R["y_test"], R["y_pred"], target_names=data.target_names))
 
 elif page == "Data Insights":
-    st.markdown('<div class="hero"><div class="hero-title">📈 Data Insights</div>'
+    st.markdown('<div class="hero"><div class="hero-title" style="animation:revealData .9s ease both">📈 Data Insights</div>'
                 "<p>How tumour measurements differ between malignant and benign cases.</p></div>",
                 unsafe_allow_html=True)
     _, sel_col, _ = st.columns([1,2,1])
@@ -243,7 +247,7 @@ elif page == "Data Insights":
     st.markdown(f'<p style="text-align:center">Dataset: <b>569 patients</b> — {malignant} malignant, {benign} benign, 30 features.</p>', unsafe_allow_html=True)
 
 else:  # About
-    st.markdown('<div class="hero"><div class="hero-title">ℹ️ About This Project</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero"><div class="hero-title" style="animation:revealAbout .9s ease both">ℹ️ About This Project</div></div>', unsafe_allow_html=True)
     st.markdown(
         """
         <div style="max-width:900px;margin:28px auto;padding:0 32px;font-size:20px;line-height:1.7;color:#12263a">
