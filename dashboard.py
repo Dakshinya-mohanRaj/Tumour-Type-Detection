@@ -51,9 +51,13 @@ st.markdown(
     .stButton>button{border-radius:4px;border:1px solid #451a4d;background:white;color:#451a4d;width:100%!important;height:52px;font-weight:700}
     .stButton>button:hover{background:#c2185b;color:white;border-color:#c2185b}
     div[data-testid="stButton"],div[data-testid="stButton"]>button{width:100%!important}
-    div[data-testid="stSegmentedControl"]{background:white;padding:0 24px;border-bottom:1px solid #e5d8e8}
-    div[data-testid="stSegmentedControl"] button{border:none!important;background:transparent!important;color:#12263a!important;font-size:19px!important;font-weight:700!important;padding:20px 28px!important;border-radius:0!important}
-    div[data-testid="stSegmentedControl"] button[aria-checked="true"]{color:#c2185b!important;box-shadow:inset 0 -5px 0 #c2185b}
+    .st-key-nav_home button,.st-key-nav_predict button,.st-key-nav_perf button,.st-key-nav_data button,.st-key-nav_about button{
+      border:none!important;background:white!important;color:#12263a!important;font-size:19px!important;font-weight:700!important;
+      height:64px!important;border-radius:0!important;box-shadow:none!important}
+    .st-key-nav_home button[kind="primary"],.st-key-nav_predict button[kind="primary"],.st-key-nav_perf button[kind="primary"],
+    .st-key-nav_data button[kind="primary"],.st-key-nav_about button[kind="primary"]{
+      color:#c2185b!important;background:white!important;box-shadow:inset 0 -5px 0 #c2185b!important}
+    div[data-testid="stHorizontalBlock"]{gap:0!important;background:white}
     .page-pad{padding:36px 64px}
     </style>
     """,
@@ -101,13 +105,18 @@ if "page" not in st.session_state:
     st.session_state.page = "Home"
 
 # Top navigation bar (no sidebar, no button boxes - active tab highlighted)
-page = st.segmented_control(
-    "Navigation",
-    ["Home", "Predict", "Model performance", "Data insights", "About"],
-    default="Home",
-    label_visibility="collapsed",
-) or "Home"
-page = {"Model performance":"Model Performance","Data insights":"Data Insights"}.get(page,page)
+if "page" not in st.session_state:
+    st.session_state.page = "Home"
+nav_items = [("Home","nav_home"),("Predict","nav_predict"),
+             ("Model Performance","nav_perf"),("Data Insights","nav_data"),("About","nav_about")]
+nav_cols = st.columns(5)
+for col,(name,key) in zip(nav_cols,nav_items):
+    label = {"Model Performance":"Model performance","Data Insights":"Data insights"}.get(name,name)
+    if col.button(label, key=key, use_container_width=True,
+                  type="primary" if st.session_state.page==name else "secondary"):
+        st.session_state.page = name
+        st.rerun()
+page = st.session_state.page
 
 # ---------- Pages ----------
 if page == "Home":
