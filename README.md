@@ -107,12 +107,23 @@ Measured on 114 test samples:
 
 ## Limitations
 
-- Results come from a single train/test split.
+- Results are also checked with 5-fold cross-validation (97.89%).
 - The dataset is small and has not been validated on other patient groups.
-- Hyperparameters have not been tuned.
+- Hyperparameters tuned with GridSearchCV (best C=10, gamma=0.01).
 
 ## Future Enhancements
 
-- Cross-validation and hyperparameter tuning with `GridSearchCV`
 - Saving the trained model with `joblib`
-- A web interface for entering measurements
+
+## Current Status (Updated 30 Dec 2026)
+
+✅ **Live deployed dashboard:** https://tumour-type-detection.streamlit.app
+
+- **Model:** SVM (Support Vector Machine) with `StandardScaler` and `GridSearchCV` hyperparameter tuning (best: `C=10`, `gamma=0.01`)
+- **Accuracy:** 98.25% | **ROC-AUC:** 0.998 | **Cross-validation accuracy:** 97.89%
+- **Confusion matrix:** 112/114 test patients correct (1 malignant missed, 1 benign flagged)
+- **Frontend:** Streamlit + custom CSS, deployed on Streamlit Cloud
+- **Pages:** Home, Predict, Model Performance, Data Insights, About — top navigation bar with active-tab highlight, no sidebar
+- **Predict page:** Live dynamic prediction — moving sliders or loading a malignant/benign sample updates the result and probability bars instantly, no predict button needed
+- **UI:** Reference-matched design — white top nav with pink active underline, dark purple hero with white reveal-animated headings on every page, centred compact no-scroll layout, equal-size buttons, small centred graphs
+- **Files:** `dashboard.py` (Streamlit app), `tumour_detection.py` (model training), `tumour_detection_colab.ipynb` (Colab notebook), `app_gradio.py` (Gradio demo), `requirements.txt`
