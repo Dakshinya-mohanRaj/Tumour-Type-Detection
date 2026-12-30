@@ -32,7 +32,7 @@ st.markdown(
     """
     <style>
     .stApp { background: linear-gradient(135deg, #0f0c29, #1a1a2e 55%, #16213e); }
-    section[data-testid="stSidebar"] { background: rgba(255,255,255,0.04); }
+    section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display: none !important; }
     .hero {
         background: linear-gradient(90deg, #0d47a1, #1976d2);
         padding: 28px; border-radius: 18px; color: white; margin-bottom: 18px;
@@ -97,15 +97,17 @@ data, model = R["data"], R["model"]
 if "page" not in st.session_state:
     st.session_state.page = "Home"
 
-st.sidebar.markdown("## 🩺 Tumour Detection")
-for name, icon in [("Home", "🏠"), ("Predict", "🔍"), ("Model Performance", "📊"),
-                   ("Data Insights", "📈"), ("About", "ℹ️")]:
-    if st.sidebar.button(f"{icon}  {name}", key=f"nav_{name}"):
-        st.session_state.page = name
-page = st.session_state.page
-st.sidebar.markdown("---")
-st.sidebar.metric("Model Accuracy", f"{R['accuracy'] * 100:.2f}%")
-st.sidebar.caption("SVM • Breast Cancer dataset • 569 samples")
+# Top navigation bar (no sidebar, no button boxes - active tab highlighted)
+st.markdown("## 🩺 Tumour Detection")
+page = st.segmented_control(
+    "Navigation",
+    ["🏠 Home", "🔍 Predict", "📊 Model Performance", "📈 Data Insights", "ℹ️ About"],
+    default="🏠 Home",
+    label_visibility="collapsed",
+) or "🏠 Home"
+page = page.split(" ", 1)[1]
+st.caption(f"Model Accuracy: {R['accuracy'] * 100:.2f}%  •  SVM  •  Breast Cancer dataset  •  569 samples")
+st.markdown("---")
 
 # ---------- Pages ----------
 if page == "Home":
@@ -125,13 +127,7 @@ if page == "Home":
         col.markdown(f'<div class="card"><div class="label">{label}</div>'
                      f'<div class="value">{value}</div></div>', unsafe_allow_html=True)
     st.write("")
-    b1, b2, b3 = st.columns(3)
-    if b1.button("🔍  Predict a Patient"):
-        st.session_state.page = "Predict"; st.rerun()
-    if b2.button("📊  View Performance"):
-        st.session_state.page = "Model Performance"; st.rerun()
-    if b3.button("📈  Explore Data"):
-        st.session_state.page = "Data Insights"; st.rerun()
+    st.info("Use the top navigation bar to switch pages: Predict, Model Performance, Data Insights, About.")
 
 elif page == "Predict":
     st.markdown('<div class="hero"><h1>🔍 Predict Tumour Type</h1>'
