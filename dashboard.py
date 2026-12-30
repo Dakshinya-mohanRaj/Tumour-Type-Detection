@@ -116,7 +116,7 @@ if "page" not in st.session_state:
 # Top navigation bar (no sidebar, no button boxes - active tab highlighted)
 if "page" not in st.session_state:
     st.session_state.page = "Home"
-st.markdown('<div style="background:white;padding:22px 64px 6px;font-size:30px;font-weight:800;color:#451a4d">🩺 Tumour Detection for Breast Cancer</div>', unsafe_allow_html=True)
+st.markdown('<div style="background:white;padding:22px 64px 6px;font-size:30px;font-weight:800;color:#451a4d;animation:revealText .8s ease both">🩺 Tumour Detection for Breast Cancer</div>', unsafe_allow_html=True)
 nav_items = [("Home","nav_home"),("Predict","nav_predict"),
              ("Model Performance","nav_perf"),("Data Insights","nav_data"),("About","nav_about")]
 nav_cols = st.columns(5)
