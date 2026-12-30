@@ -38,6 +38,9 @@ st.markdown(
     .block-container { padding:0 !important; max-width:100% !important; }
     h1,h2,h3,p,label,span { color:#12263a; }
     .hero { background:#451a4d; padding:28px 64px 26px; color:white; }
+    @keyframes revealText { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .hero h1 { animation:revealText .8s ease both; }
+    .hero p { animation:revealText .8s ease .25s both; }
     .hero h1, .hero h1 span { margin:0; font-size:42px; line-height:1.15; color:#ffffff !important; max-width:900px; }
     .hero p { margin:16px 0 0; font-size:18px; line-height:1.55; color:#ffffff !important; max-width:900px; }
     .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:white; border-bottom:1px solid #d9c7dd; }
