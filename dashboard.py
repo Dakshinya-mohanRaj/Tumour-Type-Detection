@@ -37,9 +37,9 @@ st.markdown(
     section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display:none !important; }
     .block-container { padding:0 !important; max-width:100% !important; }
     h1,h2,h3,p,label,span { color:#12263a; }
-    .hero { background:#451a4d; padding:64px 64px 58px; color:white; }
-    .hero h1, .hero h1 span { margin:0; font-size:64px; line-height:1.12; color:#ffffff !important; max-width:900px; }
-    .hero p { margin:42px 0 0; font-size:21px; line-height:1.55; color:#ffffff !important; max-width:900px; }
+    .hero { background:#451a4d; padding:28px 64px 26px; color:white; }
+    .hero h1, .hero h1 span { margin:0; font-size:42px; line-height:1.15; color:#ffffff !important; max-width:900px; }
+    .hero p { margin:16px 0 0; font-size:18px; line-height:1.55; color:#ffffff !important; max-width:900px; }
     .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:white; border-bottom:1px solid #d9c7dd; }
     .metric { padding:34px 48px 42px; border-right:1px solid #d9c7dd; }
     .metric:last-child{border-right:none}
