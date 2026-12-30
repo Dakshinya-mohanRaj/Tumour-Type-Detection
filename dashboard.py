@@ -31,33 +31,30 @@ st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout=
 st.markdown(
     """
     <style>
-    .stApp { background: linear-gradient(135deg,#ffffff,#e3f2fd 60%,#e8f4fd); color:#0d2b45; }
+    .stApp { background:#f7f2f8; color:#12263a; }
     header[data-testid="stHeader"], div[data-testid="stToolbar"], footer,
-    div[data-testid="stDecoration"], div[data-testid="stStatusWidget"] { display:none !important; }
-    .block-container { padding-top: 1.2rem; max-width: 1200px; }
-    h1,h2,h3,p,label,span { color:#0d2b45; }
-    section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display: none !important; }
-    .hero {
-        background: linear-gradient(90deg, #0d47a1, #1976d2);
-        padding: 28px; border-radius: 18px; color: white; margin-bottom: 18px;
-        box-shadow: 0 10px 30px rgba(25,118,210,0.35);
-    }
-    .hero h1 { margin: 0; font-size: 34px; }
-    .hero p { margin: 8px 0 0; opacity: 0.92; }
-    .card {
-        background:#ffffff; border:1px solid rgba(25,118,210,0.30); box-shadow:0 4px 16px rgba(13,71,161,0.10);
-        border-radius: 16px; padding: 18px; text-align: center; color: #0d2b45;
-    }
-    .card .label { font-size: 13px; opacity: 0.75; }
-    .card .value { font-size: 30px; font-weight: 800; color:#1565c0; }
-    .meter{background:rgba(25,118,210,.16);border-radius:999px;height:26px;overflow:hidden}.meter-fill{height:100%;background:linear-gradient(90deg,#42a5f5,#0d47a1);color:#fff;text-align:center;font-weight:800;line-height:26px;border-radius:999px}
-    .stButton > button {
-        border-radius: 12px; border: 1px solid rgba(25,118,210,0.5);
-        background:#ffffff; color:#0d2b45; width:100% !important; height:52px;
-        padding: 10px; font-weight: 600; transition: all .2s;
-    }
-    .stButton > button:hover { background: linear-gradient(90deg,#0d47a1,#1976d2); color:white; border-color: transparent; }
-    div[data-testid="stButton"],div[data-testid="stButton"]>button{width:100% !important}
+    div[data-testid="stDecoration"], div[data-testid="stStatusWidget"],
+    section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display:none !important; }
+    .block-container { padding:0 !important; max-width:100% !important; }
+    h1,h2,h3,p,label,span { color:#12263a; }
+    .hero { background:#451a4d; padding:64px 64px 58px; color:white; }
+    .hero h1 { margin:0; font-size:64px; line-height:1.12; color:white; max-width:900px; }
+    .hero p { margin:42px 0 0; font-size:21px; line-height:1.55; color:#f3e8f5; max-width:900px; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:white; border-bottom:1px solid #d9c7dd; }
+    .metric { padding:34px 48px 42px; border-right:1px solid #d9c7dd; }
+    .metric:last-child{border-right:none}
+    .metric .value{font-size:50px;font-weight:800;color:#451a4d}
+    .metric .label{font-size:18px;margin-top:18px;color:#12263a}
+    .disclaimer{padding:52px 64px;font-size:18px;background:#f7f2f8}
+    .card{background:white;border:1px solid #d9c7dd;border-radius:4px;padding:22px;text-align:center}
+    .card .label{font-size:14px}.card .value{font-size:32px;font-weight:800;color:#451a4d}
+    .stButton>button{border-radius:4px;border:1px solid #451a4d;background:white;color:#451a4d;width:100%!important;height:52px;font-weight:700}
+    .stButton>button:hover{background:#c2185b;color:white;border-color:#c2185b}
+    div[data-testid="stButton"],div[data-testid="stButton"]>button{width:100%!important}
+    div[data-testid="stSegmentedControl"]{background:white;padding:0 24px;border-bottom:1px solid #e5d8e8}
+    div[data-testid="stSegmentedControl"] button{border:none!important;background:transparent!important;color:#12263a!important;font-size:19px!important;font-weight:700!important;padding:20px 28px!important;border-radius:0!important}
+    div[data-testid="stSegmentedControl"] button[aria-checked="true"]{color:#c2185b!important;box-shadow:inset 0 -5px 0 #c2185b}
+    .page-pad{padding:36px 64px}
     </style>
     """,
     unsafe_allow_html=True,
@@ -104,39 +101,29 @@ if "page" not in st.session_state:
     st.session_state.page = "Home"
 
 # Top navigation bar (no sidebar, no button boxes - active tab highlighted)
-st.markdown("## 🩺 Tumour Detection")
 page = st.segmented_control(
     "Navigation",
-    ["🏠 Home", "🔍 Predict", "📊 Model Performance", "📈 Data Insights", "ℹ️ About"],
-    default="🏠 Home",
+    ["Home", "Predict", "Model performance", "Data insights", "About"],
+    default="Home",
     label_visibility="collapsed",
-) or "🏠 Home"
-page = page.split(" ", 1)[1]
-st.caption(f"Model Accuracy: {R['accuracy'] * 100:.2f}%  •  SVM  •  Breast Cancer dataset  •  569 samples")
-st.markdown("---")
+) or "Home"
+page = {"Model performance":"Model Performance","Data insights":"Data Insights"}.get(page,page)
 
 # ---------- Pages ----------
 if page == "Home":
     st.markdown(
-        '<div class="hero"><h1>Tumour Type Detection using SVM</h1>'
-        "<p>Doctors have tumour cell measurements such as radius, texture and area. "
-        "Our model predicts whether a tumour is <b>malignant</b> or <b>benign</b> "
-        "for a new patient.</p></div>",
+        '<div class="hero"><h1>Is the tumour malignant or benign?</h1>'
+        "<p>Enter cell measurements such as radius, texture and area. An SVM model "
+        "trained on the Breast Cancer dataset predicts the tumour type.</p></div>"
+        '<div class="metrics">'
+        f'<div class="metric"><div class="value">{R["accuracy"]*100:.2f}%</div><div class="label">Test accuracy</div></div>'
+        f'<div class="metric"><div class="value">{R["roc_auc"]:.3f}</div><div class="label">ROC-AUC</div></div>'
+        f'<div class="metric"><div class="value">{R["cv_mean"]*100:.2f}%</div><div class="label">Cross-validation accuracy</div></div>'
+        '<div class="metric"><div class="value">569</div><div class="label">Samples in dataset</div></div>'
+        '</div><div class="disclaimer">This is a learning project, not a medical diagnosis. '
+        'A doctor must confirm any result.</div>',
         unsafe_allow_html=True,
     )
-    c1, c2, c3 = st.columns(3)
-    for col, label, value in [
-        (c1, "Accuracy", f"{R['accuracy'] * 100:.2f}%"),
-        (c2, "ROC-AUC", f"{R['roc_auc']:.3f}"),
-        (c3, "Cross-val accuracy", f"{R['cv_mean'] * 100:.2f}%"),
-    ]:
-        col.markdown(f'<div class="card"><div class="label">{label}</div>'
-                     f'<div class="value">{value}</div></div>', unsafe_allow_html=True)
-    st.write("")
-    acc=R['accuracy']*100
-    st.markdown(f'<div class="card"><div class="label">🏥 Model Accuracy Meter</div><div class="meter"><div class="meter-fill" style="width:{acc:.2f}%">{acc:.2f}%</div></div></div>',unsafe_allow_html=True)
-    st.write("")
-    st.info("Use the top navigation bar to switch pages: Predict, Model Performance, Data Insights, About.")
 
 elif page == "Predict":
     st.markdown('<div class="hero"><h1>🔍 Predict Tumour Type</h1>'
