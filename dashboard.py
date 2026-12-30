@@ -47,15 +47,15 @@ st.markdown(
     .hero p { animation:revealText .8s ease .25s both; }
     .hero h1, .hero h1 span { margin:0; font-size:42px; line-height:1.15; color:#ffffff !important; max-width:900px; }
     .hero p { margin:16px 0 0; font-size:18px; line-height:1.55; color:#ffffff !important; max-width:900px; }
-    .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:white; border-bottom:1px solid #d9c7dd; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:rgba(255,255,255,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #d9c7dd; }
     .metric { padding:34px 48px 42px; border-right:1px solid #d9c7dd; }
     .metric:last-child{border-right:none}
     .metric .value{font-size:50px;font-weight:800;color:#451a4d}
     .metric .label{font-size:18px;margin-top:18px;color:#12263a}
     .disclaimer{padding:52px 64px;font-size:18px;background:#f7f2f8}
-    .card{background:white;border:1px solid #d9c7dd;border-radius:4px;padding:22px;text-align:center}
+    .card{background:rgba(255,255,255,0.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.65);box-shadow:0 8px 32px rgba(69,26,77,0.15);border-radius:4px;padding:22px;text-align:center}
     .card .label{font-size:14px}.card .value{font-size:32px;font-weight:800;color:#451a4d}
-    .stButton>button{border-radius:4px;border:1px solid #451a4d;background:white;color:#451a4d;width:100%!important;height:52px;font-weight:700}
+    .stButton>button{border-radius:12px;border:1px solid rgba(69,26,77,0.35);background:rgba(255,255,255,0.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 18px rgba(69,26,77,0.12);color:#451a4d;width:100%!important;height:52px;font-weight:700}
     .stButton>button:hover{background:#c2185b;color:white;border-color:#c2185b}
     div[data-testid="stButton"],div[data-testid="stButton"]>button{width:100%!important}
     .st-key-nav_home button,.st-key-nav_predict button,.st-key-nav_perf button,.st-key-nav_data button,.st-key-nav_about button{
