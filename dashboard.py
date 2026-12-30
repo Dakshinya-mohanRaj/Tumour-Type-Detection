@@ -31,7 +31,11 @@ st.set_page_config(page_title="Tumour Type Detection", page_icon="🩺", layout=
 st.markdown(
     """
     <style>
-    .stApp { background: linear-gradient(135deg, #0f0c29, #1a1a2e 55%, #16213e); }
+    .stApp { background: linear-gradient(135deg,#ffffff,#e3f2fd 60%,#e8f4fd); color:#0d2b45; }
+    header[data-testid="stHeader"], div[data-testid="stToolbar"], footer,
+    div[data-testid="stDecoration"], div[data-testid="stStatusWidget"] { display:none !important; }
+    .block-container { padding-top: 1.2rem; max-width: 1200px; }
+    h1,h2,h3,p,label,span { color:#0d2b45; }
     section[data-testid="stSidebar"], div[data-testid="collapsedControl"] { display: none !important; }
     .hero {
         background: linear-gradient(90deg, #0d47a1, #1976d2);
@@ -41,17 +45,19 @@ st.markdown(
     .hero h1 { margin: 0; font-size: 34px; }
     .hero p { margin: 8px 0 0; opacity: 0.92; }
     .card {
-        background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 16px; padding: 18px; text-align: center; color: white;
+        background:#ffffff; border:1px solid rgba(25,118,210,0.30); box-shadow:0 4px 16px rgba(13,71,161,0.10);
+        border-radius: 16px; padding: 18px; text-align: center; color: #0d2b45;
     }
     .card .label { font-size: 13px; opacity: 0.75; }
-    .card .value { font-size: 30px; font-weight: 800; }
+    .card .value { font-size: 30px; font-weight: 800; color:#1565c0; }
+    .meter{background:rgba(25,118,210,.16);border-radius:999px;height:26px;overflow:hidden}.meter-fill{height:100%;background:linear-gradient(90deg,#42a5f5,#0d47a1);color:#fff;text-align:center;font-weight:800;line-height:26px;border-radius:999px}
     .stButton > button {
-        border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
-        background: rgba(255,255,255,0.06); color: white; width: 100%;
+        border-radius: 12px; border: 1px solid rgba(25,118,210,0.5);
+        background:#ffffff; color:#0d2b45; width:100% !important; height:52px;
         padding: 10px; font-weight: 600; transition: all .2s;
     }
-    .stButton > button:hover { background: linear-gradient(90deg,#0d47a1,#1976d2); border-color: transparent; }
+    .stButton > button:hover { background: linear-gradient(90deg,#0d47a1,#1976d2); color:white; border-color: transparent; }
+    div[data-testid="stButton"],div[data-testid="stButton"]>button{width:100% !important}
     </style>
     """,
     unsafe_allow_html=True,
@@ -126,6 +132,9 @@ if page == "Home":
     ]:
         col.markdown(f'<div class="card"><div class="label">{label}</div>'
                      f'<div class="value">{value}</div></div>', unsafe_allow_html=True)
+    st.write("")
+    acc=R['accuracy']*100
+    st.markdown(f'<div class="card"><div class="label">🏥 Model Accuracy Meter</div><div class="meter"><div class="meter-fill" style="width:{acc:.2f}%">{acc:.2f}%</div></div></div>',unsafe_allow_html=True)
     st.write("")
     st.info("Use the top navigation bar to switch pages: Predict, Model Performance, Data Insights, About.")
 
