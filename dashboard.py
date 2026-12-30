@@ -243,20 +243,23 @@ else:  # About
     st.markdown('<div class="hero"><h1 style="color:#ffffff !important">ℹ️ About This Project</h1></div>', unsafe_allow_html=True)
     st.markdown(
         """
-        **Problem:** Predict tumour type (malignant / benign) for a new patient
-        from tumour cell measurements.
-
-        **Why SVM?** This is binary classification. SVM finds the boundary with
-        the widest margin between classes. Linear Regression predicts continuous
-        numbers, so it does not suit this problem.
-
-        **Our better approach:**
-        - Feature scaling with `StandardScaler`
-        - Hyperparameter tuning with `GridSearchCV` (C and gamma)
-        - 5-fold cross-validation, not just one train/test split
-        - ROC-AUC + confusion matrix, not accuracy alone
-        - Interactive dashboard with button navigation for doctors/users
-
-        **Disclaimer:** Educational project only. Not for medical diagnosis.
-        """
+        <div style="max-width:900px;margin:28px auto;padding:0 32px;font-size:20px;line-height:1.7;color:#12263a">
+        <h3 style="font-size:26px;color:#451a4d;text-align:left">Problem</h3>
+        <p>Predict tumour type (malignant / benign) for a new patient from tumour cell measurements.</p>
+        <h3 style="font-size:26px;color:#451a4d;text-align:left">Why SVM?</h3>
+        <p>This is binary classification. SVM finds the boundary with the widest margin between
+        classes. Linear Regression predicts continuous numbers, so it does not suit this problem.</p>
+        <h3 style="font-size:26px;color:#451a4d;text-align:left">Our Better Approach</h3>
+        <ul style="line-height:1.9">
+        <li>Feature scaling with <b>StandardScaler</b></li>
+        <li>Hyperparameter tuning with <b>GridSearchCV</b> (C and gamma)</li>
+        <li>5-fold cross-validation, not just one train/test split</li>
+        <li>ROC-AUC + confusion matrix, not accuracy alone</li>
+        <li>Interactive dashboard with top navigation for doctors/users</li>
+        </ul>
+        <h3 style="font-size:26px;color:#451a4d;text-align:left">Disclaimer</h3>
+        <p>Educational project only. Not for medical diagnosis.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
