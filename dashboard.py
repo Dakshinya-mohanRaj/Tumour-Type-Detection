@@ -38,7 +38,7 @@ st.markdown(
     .block-container { padding:0 !important; max-width:100% !important; }
     h1,h2,h3,p,label,span { color:#12263a; }
     .hero { background:#451a4d; padding:64px 64px 58px; color:white; }
-    .hero h1 { margin:0; font-size:64px; line-height:1.12; color:#ffffff !important; max-width:900px; }
+    .hero h1, .hero h1 span { margin:0; font-size:64px; line-height:1.12; color:#ffffff !important; max-width:900px; }
     .hero p { margin:42px 0 0; font-size:21px; line-height:1.55; color:#ffffff !important; max-width:900px; }
     .metrics { display:grid; grid-template-columns:repeat(4,1fr); background:white; border-bottom:1px solid #d9c7dd; }
     .metric { padding:34px 48px 42px; border-right:1px solid #d9c7dd; }
@@ -112,7 +112,7 @@ page = {"Model performance":"Model Performance","Data insights":"Data Insights"}
 # ---------- Pages ----------
 if page == "Home":
     st.markdown(
-        '<div class="hero"><h1>Is the tumour malignant or benign?</h1>'
+        '<div class="hero"><h1 style="color:#ffffff !important">Is the tumour malignant or benign?</h1>'
         "<p>Enter cell measurements such as radius, texture and area. An SVM model "
         "trained on the Breast Cancer dataset predicts the tumour type.</p></div>"
         '<div class="metrics">'
@@ -126,7 +126,7 @@ if page == "Home":
     )
 
 elif page == "Predict":
-    st.markdown('<div class="hero"><h1>🔍 Predict Tumour Type</h1>'
+    st.markdown('<div class="hero"><h1 style="color:#ffffff !important">🔍 Predict Tumour Type</h1>'
                 "<p>Adjust the measurements, or load a sample patient, then click Predict.</p></div>",
                 unsafe_allow_html=True)
     defaults = R["X"].mean(axis=0)
@@ -174,7 +174,7 @@ elif page == "Predict":
     st.caption("For demo/education only — not medical advice.")
 
 elif page == "Model Performance":
-    st.markdown('<div class="hero"><h1>📊 Model Performance</h1>'
+    st.markdown('<div class="hero"><h1 style="color:#ffffff !important">📊 Model Performance</h1>'
                 f"<p>Best hyperparameters (GridSearchCV): {R['best_params']}</p></div>",
                 unsafe_allow_html=True)
     c1, c2 = st.columns(2)
@@ -203,7 +203,7 @@ elif page == "Model Performance":
     st.text(classification_report(R["y_test"], R["y_pred"], target_names=data.target_names))
 
 elif page == "Data Insights":
-    st.markdown('<div class="hero"><h1>📈 Data Insights</h1>'
+    st.markdown('<div class="hero"><h1 style="color:#ffffff !important">📈 Data Insights</h1>'
                 "<p>How tumour measurements differ between malignant and benign cases.</p></div>",
                 unsafe_allow_html=True)
     feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
@@ -220,7 +220,7 @@ elif page == "Data Insights":
     st.write(f"Dataset: **569 patients** — {malignant} malignant, {benign} benign, 30 features.")
 
 else:  # About
-    st.markdown('<div class="hero"><h1>ℹ️ About This Project</h1></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero"><h1 style="color:#ffffff !important">ℹ️ About This Project</h1></div>', unsafe_allow_html=True)
     st.markdown(
         """
         **Problem:** Predict tumour type (malignant / benign) for a new patient
