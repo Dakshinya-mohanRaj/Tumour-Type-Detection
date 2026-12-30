@@ -224,7 +224,8 @@ elif page == "Data Insights":
     st.markdown('<div class="hero"><h1 style="color:#ffffff !important">📈 Data Insights</h1>'
                 "<p>How tumour measurements differ between malignant and benign cases.</p></div>",
                 unsafe_allow_html=True)
-    feature = st.selectbox("Choose a feature", list(data.feature_names[:10]))
+    _, sel_col, _ = st.columns([1,2,1])
+    feature = sel_col.selectbox("Choose a feature", list(data.feature_names[:10]))
     idx = list(data.feature_names).index(feature)
     fig, ax = plt.subplots(figsize=(3.1,2.3))
     ax.hist(R["X"][R["y"] == 0, idx], bins=25, alpha=0.75, label="Malignant", color="#ef5350")
@@ -232,10 +233,11 @@ elif page == "Data Insights":
     ax.set_xlabel(feature)
     ax.set_ylabel("Number of patients")
     ax.legend()
-    st.pyplot(fig)
+    _, chart_col, _ = st.columns([1,2,1])
+    chart_col.pyplot(fig)
     malignant = int((R["y"] == 0).sum())
     benign = int((R["y"] == 1).sum())
-    st.write(f"Dataset: **569 patients** — {malignant} malignant, {benign} benign, 30 features.")
+    st.markdown(f'<p style="text-align:center">Dataset: <b>569 patients</b> — {malignant} malignant, {benign} benign, 30 features.</p>', unsafe_allow_html=True)
 
 else:  # About
     st.markdown('<div class="hero"><h1 style="color:#ffffff !important">ℹ️ About This Project</h1></div>', unsafe_allow_html=True)
